@@ -466,7 +466,8 @@ else {
       .to('.tagline, .hero-cta', { opacity: 0, y: -30, duration: .3, ease: 'none' }, 0)
       .to('.hero-logo svg', { scale: 2.6, opacity: 0, ease: 'power1.in' }, 0)
       .to('.reveal', { clipPath: 'circle(75% at 50% 50%)', duration: .7, ease: 'power2.in' }, .3)
-      .from('.reveal img', { scale: 1.3, duration: 1, ease: 'none' }, .3);
+      .from('.reveal .rv-bowl', { scale: 1.3, duration: 1, ease: 'none' }, .3)
+      .from('.rv-tag', { scale: 0, rotate: 0, duration: .3, stagger: .08, ease: 'back.out(2)' }, .75);
     ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=100%', onToggle: s => spin.forEach(t => s.isActive ? t.resume() : t.pause()) });
   } else heroIntro.add(() => {});
 
