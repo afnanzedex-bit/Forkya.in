@@ -1141,16 +1141,16 @@ From this data: 9 bowls, lowest price ₹139 (Garden Glow), highest protein 44g 
 **Phase 0: Decisions**
 - [x] D1 GitHub owner: user's personal account, private repo `forkya-website`
 - [x] D2 Hosting: Cloudflare Pages, Free plan (section 4A)
+- [ ] D3 Hostinger access
+- [x] D4 WhatsApp number confirmed (+91 81478 41485)
+- [ ] D5–D11 answered or deferred
 
-**Cloudflare (section 4A; replaces Phases 3–5)**
-- [ ] `_redirects` and `_headers` merged to `main`
+**Cloudflare (section 4A; replaces Phases 3–5 below)**
+- [x] `_redirects` and `_headers` merged to `main` (PR #1)
 - [ ] Pages project created from GitHub, `<project>.pages.dev` works
 - [ ] `forkya.in` added to Cloudflare (Free), parking records deleted
 - [ ] Hostinger nameservers changed to Cloudflare (DNSSEC off); zone Active
 - [ ] Custom domains `forkya.in` and `www.forkya.in`, www → root redirect, Always Use HTTPS
-- [ ] D3 Hostinger access
-- [x] D4 WhatsApp number confirmed (+91 81478 41485)
-- [ ] D5–D11 answered or deferred
 
 **Phase 1: Repo**
 - [x] Folders created, site copied into `public/`
