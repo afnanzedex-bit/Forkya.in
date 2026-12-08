@@ -31,6 +31,7 @@
   <div class="pill">
     <a href="index.html">Home</a>
     <a href="menu.html" class="on">Menu</a>
+    <a href="plans.html">Meal Plans</a>
     <a href="#order">Order</a>
   </div>
   <a class="btn wa" href="#" target="_blank" rel="noopener">Order now <span class="dot"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></a>
@@ -48,7 +49,9 @@
       <button class="chip" data-f="0" aria-pressed="false">Non-veg</button>
     </div>
   </header>
+  <section class="personal" id="personal" aria-label="Find your bowl"></section>
   <section class="menu" id="dishes" aria-label="Menu"></section>
+  <div class="planpromo"><div><b>Eating with us every weekday?</b><span>A meal plan sets your week in one go, with versions for your goal.</span></div><a class="btn" href="plans.html">See meal plans <span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></a></div>
   <p class="fine">Nutrition values are preliminary estimates per serving for menu planning. They are not laboratory-verified and may vary with portion size and preparation. Photographs show actual FORKYA dishes; presentation may vary slightly.</p>
 </main>
 
@@ -66,7 +69,7 @@
     </div>
   </div>
   <div class="giant"><svg class="logo" viewBox="0 0 1301 357" aria-hidden="true"><use href="#wm"/></svg></div>
-  <div class="legal"><span>© 2026 Forkya</span><span>Prices in ₹. Nutrition values are estimates per serving.</span></div>
+  <div class="legal"><span>© 2026 Forkya</span><span>Prices in ₹: MRP shown struck through, current price in bold. Nutrition values are estimates per serving.</span></div>
 </footer>
 
 <button class="cartbar" type="button" aria-label="Open cart"><span>Your order</span><span class="cnt"></span><span class="dot"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
@@ -74,16 +77,29 @@
   <form>
     <header><h2 class="display">Your order</h2><button type="button" class="x" aria-label="Close">×</button></header>
     <ul class="items"></ul>
-    <p class="sum">Total <b></b></p>
+    <div class="totals"><p class="mrprow">MRP total <s></s></p><p class="saverow">You save <span></span></p></div>
+    <p class="sum">To pay <b></b></p>
+    <p class="vline"></p>
     <fieldset>
+      <fieldset class="seg"><legend>Lunch or dinner?</legend><label><input type="radio" name="meal" value="Lunch" checked><span>Lunch</span></label><label><input type="radio" name="meal" value="Dinner"><span>Dinner</span></label></fieldset>
+      <label>Date<input name="date" type="date" required></label>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\-]{10,15}" title="10-digit phone number" required></label>
       <label>Delivery location<input name="location" placeholder="Area / landmark, or use your location" required></label>
       <button type="button" class="locate">Use my current location</button>
       <label>Address<textarea name="address" rows="3" autocomplete="street-address" placeholder="House / flat, street" required></textarea></label>
+      <label>Allergies or notes (optional)<input name="notes" maxlength="120"></label>
     </fieldset>
+    <div class="msgbox"><p class="kicker">WhatsApp message preview</p><pre class="msgprev"></pre><button type="button" class="copy">Copy message</button></div>
     <button class="btn wide" type="submit">Order on WhatsApp <span class="dot"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
   </form>
+  <div class="sent" hidden>
+    <header><h2 class="display">Almost there</h2><button type="button" class="x" aria-label="Close">×</button></header>
+    <p>WhatsApp should have opened with your full order. Just press send. FORKYA will confirm availability and delivery time there.</p>
+    <a class="btn wide again" target="_blank" rel="noopener">Open WhatsApp again <span class="dot"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></a>
+    <button type="button" class="btn light wide done">I’ve sent it, start a new order <span class="dot"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
+    <button type="button" class="linkbtn back">Back to my order</button>
+  </div>
 </dialog>
 <dialog id="dish" aria-label="Dish details" data-lenis-prevent>
   <button type="button" class="x" aria-label="Close">×</button>
@@ -96,6 +112,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
