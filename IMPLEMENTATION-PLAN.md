@@ -257,6 +257,19 @@ This replaces everything Vercel-specific in this plan:
 - **Everything else stays the same:** the Phase 2 code changes, the tests and the README.
 - **Wording to change:** wherever this plan says "Vercel preview", read "Cloudflare Pages preview". In section 14, "Instant Rollback" becomes Pages → Deployments → "Rollback to this deployment".
 
+> **Update, 8 Dec 2026: deployed as a Cloudflare *Worker* with static assets, not a Pages project.**
+> - **Why:** the dashboard's "Create app" flow now creates a Worker. Static asset requests on Workers are free and unlimited, commercial use is allowed, and `_redirects` and `_headers` work the same way.
+> - **Settings file:** `wrangler.jsonc` in the repo root, which publishes **only** `public/`.
+>   - `"name": "forkya-website"` must match the project name in the dashboard.
+>   - `html_handling: "auto-trailing-slash"` makes `/menu` serve `menu.html` and redirects `/menu.html` to `/menu`.
+>   - `not_found_handling: "404-page"` serves `public/404.html` once it exists.
+> - **Dashboard values:** Build command **empty**. Deploy command `npx wrangler deploy`. Non-production branch deploy command `npx wrangler versions upload` (for preview builds).
+> - **Live address:** `https://forkya-website.<account-subdomain>.workers.dev`.
+> - **Custom domain:** Worker → Settings → **Domains & Routes** → Add → Custom domain → `forkya.in`, and `www.forkya.in`. This replaces step 4A.5 point 1. The domain still has to be active on Cloudflare first (steps 4A.3–4A.4).
+> - **Rollback:** Worker → **Deployments** → choose an earlier version → **Rollback**.
+>
+> Steps 4A.2 and 4A.5 below describe the Pages way and are kept for reference.
+
 ### 4A.1 Settings files (inside `public/`; Cloudflare reads them and never serves them)
 
 | File | Purpose |

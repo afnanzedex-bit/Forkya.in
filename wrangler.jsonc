@@ -1,0 +1,13 @@
+// Cloudflare Workers settings: a static site, no server code.
+// Only the public/ folder is published. public/_redirects (WhatsApp short links)
+// and public/_headers (security headers) are read by Cloudflare and not served.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "forkya-website",            // must match the project name in the Cloudflare dashboard
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",   // /menu serves menu.html; /menu.html redirects to /menu
+    "not_found_handling": "404-page"          // uses public/404.html once it exists
+  }
+}
