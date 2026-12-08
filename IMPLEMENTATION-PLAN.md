@@ -226,7 +226,7 @@ Fill in the **Answer** column. Phases 1–4 need D1–D3. Launch (Phases 5–7) 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
 | D1 | Which GitHub account or organisation owns the repo? | A company or client organisation (not a personal account). Name it `forkya-website` and make it **private**. | **Decided 8 Dec 2026:** the user's personal GitHub account, private repo `forkya-website`. |
-| D2 | Which Vercel account or team? | **Vercel Pro** (about $20 per user per month) on the client's or company's team. The free Hobby plan is for **non-commercial use only**, and an ordering site is commercial. | **8 Dec 2026:** user plans the free Hobby plan. Risk accepted knowingly? *Pending.* See the note below the table. |
+| D2 | Which Vercel account or team? | **Vercel Pro** (about $20 per user per month) on the client's or company's team. The free Hobby plan is for **non-commercial use only**, and an ordering site is commercial. | **Decided 8 Dec 2026: Cloudflare Pages (free, commercial use allowed) instead of Vercel.** See section 4A. |
 | D3 | Who has the Hostinger login for `forkya.in`? | Needed in Phase 5 | |
 | D4 | Is **+91 81478 41485** the correct WhatsApp (Business) number? | Confirm with the client | **Confirmed by the user, 8 Dec 2026.** |
 | D5 | Main address: `forkya.in` or `www.forkya.in`? | `forkya.in`; `www` redirects to it | |
@@ -243,6 +243,84 @@ Fill in the **Answer** column. Phases 1–4 need D1–D3. Launch (Phases 5–7) 
 - **Private repo:** Hobby only deploys commits from the account owner. If anyone else pushes to the private repo, Vercel will not deploy their commit. Today only one person pushes, so this is fine.
 - **Free options that allow commercial use:** Cloudflare Pages and Netlify's free plan. The same repo and the same `public/` folder work on either. Only `vercel.json` would be replaced by their own redirect file (`_redirects`, plus `_headers` for the headers).
 - **Upgrade path:** start on Hobby and move to Pro later. This needs no code change; upgrade the account and the project stays.
+
+---
+
+## 4A. Hosting decision: Cloudflare Pages (replaces Vercel)
+
+**Decided 8 Dec 2026.** The site is hosted on **Cloudflare Pages, Free plan**. It is free and allows commercial use, with unlimited static requests and bandwidth and 500 builds per month.
+
+This replaces everything Vercel-specific in this plan:
+- **Section 8 (`vercel.json`):** replaced by `public/_redirects` and `public/_headers`. Do not create `vercel.json`.
+- **Section 9 (Vercel project):** replaced by step 4A.2.
+- **Section 10 (domain):** replaced by steps 4A.3–4A.5. **Note:** Cloudflare needs the domain's nameservers moved to Cloudflare, because Pages can only use a root domain (`forkya.in`) that is active on Cloudflare. That is fine here: the domain has no email or other records to keep (section 2.4).
+- **Everything else stays the same:** the Phase 2 code changes, the tests and the README.
+- **Wording to change:** wherever this plan says "Vercel preview", read "Cloudflare Pages preview". In section 14, "Instant Rollback" becomes Pages → Deployments → "Rollback to this deployment".
+
+### 4A.1 Settings files (inside `public/`; Cloudflare reads them and never serves them)
+
+| File | Purpose |
+|---|---|
+| `public/_redirects` | Short links `/order`, `/whatsapp` and `/wa` go to WhatsApp with the greeting; `/instagram` goes to Instagram. All are 302 (temporary). |
+| `public/_headers` | Security headers (nosniff, Referrer-Policy, Permissions-Policy with `geolocation=(self)`, CSP) and a 7-day cache for `/img/*` |
+
+Built-in Pages behaviour, so no settings are needed:
+- `/menu.html` redirects to `/menu`, and `/menu` serves `menu.html`.
+- `404.html` (step 2.7) is used for unknown addresses.
+- HTTPS is automatic.
+
+Two follow-ups in `_headers`:
+- After step 2.3 moves the libraries into `/vendor/`, remove `https://cdn.jsdelivr.net` from `script-src`.
+- Add `/vendor/*` with `Cache-Control: public, max-age=31536000, immutable`.
+
+### 4A.2 Create the Pages project (Cloudflare dashboard)
+
+1. Go to **Compute (Workers & Pages)** → **Create** (or "Create app" on the home page).
+2. Choose the **Pages** option, then **Import an existing Git repository**.
+   - In the current dashboard the default flow is for Workers. Look for the **Pages** tab or a "Looking to deploy Pages? Get started" link.
+3. Connect GitHub. This installs the Cloudflare GitHub app. Give it access to **only** `Rahulph-2001/forkya-website`.
+4. Build settings:
+
+| Setting | Value |
+|---|---|
+| Project name | `forkya` (gives `forkya.pages.dev`) or `forkya-website` |
+| Production branch | `main` |
+| Framework preset | **None** |
+| Build command | *(leave empty)* |
+| Build output directory | `public` |
+| Root directory | *(leave empty)* |
+| Environment variables | none |
+
+5. **Save and Deploy.** The site goes live at `https://<project>.pages.dev`.
+6. Every other branch gets a preview URL, `https://<branch>.<project>.pages.dev`. Use these to check each pull request on a phone.
+
+### 4A.3 Add `forkya.in` to Cloudflare
+
+1. On the dashboard home, use **Add a domain** → type `forkya.in` → choose the **Free** plan.
+2. Cloudflare imports the existing DNS records. **Delete** the parking records it found: A `@ → 2.57.91.91` and `www → forkya.in`. Add nothing else; step 4A.5 adds the records.
+3. Cloudflare shows **two nameservers** (for example `xxx.ns.cloudflare.com` and `yyy.ns.cloudflare.com`). Copy them exactly.
+
+### 4A.4 Change the nameservers at Hostinger
+
+1. Go to hPanel → **Domains** → `forkya.in` → **DNS / Nameservers** → **Change nameservers** → "Use custom nameservers" → enter the two Cloudflare nameservers → Save.
+2. If DNSSEC is on at Hostinger, turn it **off** first. If it stays on, the domain can stop working after the switch.
+3. Wait until Cloudflare marks the domain **Active**. You will get an email. This is usually under an hour and at most 24 hours.
+4. Check with: `nslookup -type=NS forkya.in`. It should list the `*.ns.cloudflare.com` names.
+
+### 4A.5 Connect the domain to the Pages project
+
+1. Pages project → **Custom domains** → **Set up a custom domain** → `forkya.in` → Activate. Cloudflare creates the DNS record by itself.
+2. Repeat for `www.forkya.in`.
+3. Send `www` to the main address: in the `forkya.in` zone, go to **Rules** → **Redirect Rules** (or "Rules → Templates") → **"Redirect from WWW to root"** → deploy. This makes `https://www.forkya.in/*` redirect (301) to `https://forkya.in/*`.
+4. **SSL/TLS** → Edge Certificates → turn **Always Use HTTPS** on.
+5. Leave Rocket Loader and other features that inject scripts **off**. The CSP would block them, and the site does not need them.
+
+### 4A.6 Rollback for Cloudflare
+
+| Problem | What to do |
+|---|---|
+| Bad code change | Pages → Deployments → pick the last good deployment → **Rollback** |
+| Domain problem | At Hostinger, put back nameservers `aurora.dns-parking.com` and `nebula.dns-parking.com`. The site stays reachable at `*.pages.dev`. |
 
 ---
 
@@ -1062,16 +1140,23 @@ From this data: 9 bowls, lowest price ₹139 (Garden Glow), highest protein 44g 
 
 **Phase 0: Decisions**
 - [x] D1 GitHub owner: user's personal account, private repo `forkya-website`
-- [ ] D2 Vercel plan: user leaning to free Hobby (see note under section 4)
+- [x] D2 Hosting: Cloudflare Pages, Free plan (section 4A)
 - [ ] D3 Hostinger access
 - [x] D4 WhatsApp number confirmed (+91 81478 41485)
 - [ ] D5–D11 answered or deferred
 
+**Cloudflare (section 4A; replaces Phases 3–5 below)**
+- [x] `_redirects` and `_headers` merged to `main` (PR #1)
+- [ ] Pages project created from GitHub, `<project>.pages.dev` works
+- [ ] `forkya.in` added to Cloudflare (Free), parking records deleted
+- [ ] Hostinger nameservers changed to Cloudflare (DNSSEC off); zone Active
+- [ ] Custom domains `forkya.in` and `www.forkya.in`, www → root redirect, Always Use HTTPS
+
 **Phase 1: Repo**
-- [ ] Folders created, site copied into `public/`
-- [ ] `.gitignore`
-- [ ] Baseline commit (unchanged Drive files)
-- [ ] Private GitHub repo created and pushed
+- [x] Folders created, site copied into `public/`
+- [x] `.gitignore` and `.gitattributes` (LF line endings; the Drive files used CRLF, content otherwise identical)
+- [x] Baseline commit `83780ec` (unchanged Drive files)
+- [x] Private GitHub repo created and pushed: https://github.com/Rahulph-2001/forkya-website
 - [ ] Designer told: Git is now the source of truth
 
 **Phase 2: Code**
