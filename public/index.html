@@ -83,7 +83,7 @@
       <path class="ink" d="M 560 300 C 700 300, 900 260, 860 420 C 830 540, 680 520, 700 430 C 720 340, 900 380, 860 600 C 820 780, 220 700, 190 880 C 165 1030, 390 1060, 345 960 C 300 860, 110 950, 160 1130 C 210 1310, 830 1250, 850 1450 C 870 1630, 650 1640, 690 1545 C 730 1450, 910 1570, 770 1770 C 650 1930, 300 1890, 240 2060 C 210 2150, 320 2200, 520 2200"/>
     </svg>
     <span class="head" aria-hidden="true"><svg viewBox="0 0 240.4 240.4"><use href="#fo"/></svg></span>
-    <div class="step st1"><h3><span class="n">01</span>Pick a bowl <img src="img/05_pepperd.webp" alt=""></h3><p>9 bowls. Rice, grain or salad.</p></div>
+    <div class="step st1"><h3><span class="n">01</span>Pick a bowl <img src="img/05_pepperd.webp" alt=""></h3><p><span data-bowls>9</span> bowls. Rice, grain or salad.</p></div>
     <div class="step st2"><h3><span class="n">02</span>Message us</h3><p>One tap on WhatsApp.</p></div>
     <div class="step st3"><h3><span class="n">03</span>Cooked fresh</h3><p>Cooked to order and packed with care.</p></div>
     <div class="step st4"><h3><img src="img/09_garden_grilled.webp" alt=""> Dig in<span class="n">04</span></h3><p>Your bowl’s ready. Dig in.</p></div>
@@ -98,7 +98,7 @@
   </section>
 
   <section class="nums" aria-label="Forkya in numbers">
-    <div><b data-n="9">9</b><span>Bowls</span></div>
+    <div><b data-n="9" data-bowls>9</b><span>Bowls</span></div>
     <div><b data-n="139" data-pre="₹">₹139</b><span>Starting at</span></div>
     <div><b data-n="44" data-post="g">44g</b><span>Protein, max</span></div>
   </section>
@@ -162,6 +162,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="data.js"></script>
+<script src="availability.js"></script>
 <script src="engine.js"></script>
 <script src="main.js"></script>
 </body>

@@ -23,7 +23,7 @@
     return `<article class="prof v-${k.toLowerCase()}"><h3>${esc(p.label)}</h3><p class="tg">${esc(p.tagline || '')}</p><p>${esc(p.summary)}</p><ul>${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></article>`; }).join('');
 
   const VCOL = { BALANCED: 'var(--forest)', FAT_LOSS: 'var(--petrol)', MUSCLE_GAIN: 'var(--coral)', LEAN_PROTEIN: '#9AAA2A' };
-  let cmp = 'fajita_flirt';
+  let cmp = D.products.some(p => p.id === 'fajita_flirt') ? 'fajita_flirt' : D.products[0].id;
   const renderCompare = () => {
     $('#cmpBowls').innerHTML = D.products.map(p => `<button type="button" data-cmp="${p.id}" aria-pressed="${p.id === cmp}"><img src="${img(p.no, p.name)}" alt="" loading="lazy"><span>${esc(p.name)}</span></button>`).join('');
     const p = byId(cmp), V = D.profileOrder.map(k => ({ k, n: E.nutritionFor(p, k) })), q = k => E.quantitiesFor(p, k);
