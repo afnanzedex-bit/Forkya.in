@@ -228,7 +228,7 @@ Fill in the **Answer** column. Phases 1–4 need D1–D3. Launch (Phases 5–7) 
 | D1 | Which GitHub account or organisation owns the repo? | A company or client organisation (not a personal account). Name it `forkya-website` and make it **private**. | **Decided 8 Dec 2026:** the user's personal GitHub account, private repo `forkya-website`. |
 | D2 | Which Vercel account or team? | **Vercel Pro** (about $20 per user per month) on the client's or company's team. The free Hobby plan is for **non-commercial use only**, and an ordering site is commercial. | **Decided 8 Dec 2026: Cloudflare Pages (free, commercial use allowed) instead of Vercel.** See section 4A. |
 | D3 | Who has the Hostinger login for `forkya.in`? | Needed in Phase 5 | |
-| D4 | Is **+91 81478 41485** the correct WhatsApp (Business) number? | Confirm with the client | **Confirmed by the user, 8 Dec 2026.** |
+| D4 | Is **+91 81478 41485** the correct WhatsApp (Business) number? | Confirm with the client | Confirmed 8 Dec 2026; **changed to +91 70121 69990 on 9 Dec 2026** (user). |
 | D5 | Main address: `forkya.in` or `www.forkya.in`? | `forkya.in`; `www` redirects to it | |
 | D6 | Which short links? | `/order`, `/whatsapp`, `/wa`, `/instagram`. Optional per-dish links: `/order/<dish>`. | |
 | D7 | Clean URLs (`forkya.in/menu`) or keep `menu.html`? | Clean URLs | |

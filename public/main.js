@@ -10,7 +10,7 @@ const MENU = D.menu.categories.map(c => [c.number, c.title, c.items.map(byId).ma
   return [p.no, p.name, p.product, p.description, p.price, p.type === 'VEG' ? 1 : 0, BADGE[p.badge] || '', n.kcal, n.protein, n.carbs, n.fat, n.fibre, p.mrp, p.id];
 })]);
 const PCOS_NOTE = 'A thoughtfully balanced choice for anyone mindful of what they eat. Not intended to treat, prevent or cure any medical condition.';
-const wa = t => 'https://wa.me/918147841485?text=' + encodeURIComponent(t);
+const wa = t => 'https://wa.me/917012169990?text=' + encodeURIComponent(t);
 const img = (no, name) => `img/${no}_${name.toLowerCase().replace(/ /g, '_')}.webp`;
 const arrow = '<svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

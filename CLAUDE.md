@@ -1,6 +1,6 @@
 # Forkya website
 
-Static website for Forkya, a bowls restaurant in Kochi. Orders go through WhatsApp to +91 81478 41485. The site is being moved from Google Drive into Git (private repo `Rahulph-2001/forkya-website`), onto **Cloudflare Pages** (Free plan; this replaced Vercel, see plan section 4A), and onto the domain `forkya.in`.
+Static website for Forkya, a bowls restaurant in Kochi. Orders go through WhatsApp to +91 70121 69990. The site is being moved from Google Drive into Git (private repo `Rahulph-2001/forkya-website`), onto **Cloudflare Pages** (Free plan; this replaced Vercel, see plan section 4A), and onto the domain `forkya.in`.
 
 **Start by reading `IMPLEMENTATION-PLAN.md`** (later moved to `docs/IMPLEMENTATION-PLAN.md`). It holds every fact, decision, exact code change and test from the planning session on 8 Dec 2026. Use its section 20 checklist to see what is done.
 
