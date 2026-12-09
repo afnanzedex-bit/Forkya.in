@@ -8,8 +8,8 @@ window.FORKYA_DATA = {
   "brand": {
     "name": "FORKYA",
     "tagline": "Eat Clean. Live Well.",
-    "whatsappE164": "918147841485",
-    "phoneDisplay": "+91 81478 41485",
+    "whatsappE164": "917012169990",
+    "phoneDisplay": "+91 70121 69990",
     "instagram": "@forkya.in",
     "instagramUrl": "https://www.instagram.com/forkya.in/",
     "website": "www.forkya.in",
