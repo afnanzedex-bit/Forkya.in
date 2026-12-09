@@ -93,6 +93,14 @@ if (cartUI) {
   const DISH = Object.fromEntries(MENU.flatMap(c => c[2]).map(d => [d[0], d]));
   const MAXQ = D.singleOrder.maxQtyPerItem;
   let cart = {}; try { cart = JSON.parse(localStorage.getItem('fk-cart')) || {}; } catch {}
+  // A bowl saved in the cart on an earlier visit may now be unavailable (availability.js): drop it and say so.
+  const gone = Object.keys(cart).filter(no => !DISH[no]);
+  if (gone.length) {
+    gone.forEach(no => delete cart[no]);
+    store.set('fk-cart', Object.keys(cart).length ? cart : null);
+    const names = gone.map(no => (window.FORKYA_REMOVED || []).find(p => p.no === no)).filter(Boolean).map(p => p.name);
+    if (names.length) setTimeout(() => toast(`${names.join(', ')} ${names.length > 1 ? 'are' : 'is'} currently unavailable and ${names.length > 1 ? 'were' : 'was'} removed from your cart.`), 600);
+  }
   const lines = () => Object.entries(cart).filter(([no]) => DISH[no]).map(([no, q]) => ({ no, q, name: DISH[no][1], price: DISH[no][4], mrp: DISH[no][12], id: DISH[no][13] }));
   const total = () => lines().reduce((t, l) => t + l.q * l.price, 0);
   const mrpTotal = () => lines().reduce((t, l) => t + l.q * l.mrp, 0);
